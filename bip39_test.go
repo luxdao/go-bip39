@@ -99,7 +99,7 @@ func TestNewEntropy(t *testing.T) {
 
 func TestMnemonicToByteArrayForDifferentArrayLangths(t *testing.T) {
 	max := 1000
-	for i := 0; i < max; i++ {
+	for i := range max {
 		//16, 20, 24, 28, 32
 		length := 16 + (i%5)*4
 		seed := make([]byte, length)
@@ -266,7 +266,7 @@ func TestEntropyFromMnemonicInvalidMnemonicSize(t *testing.T) {
 }
 
 func testEntropyFromMnemonic(t *testing.T, bitSize int) {
-	for i := 0; i < 512; i++ {
+	for range 512 {
 		expectedEntropy, err := NewEntropy(bitSize)
 		assertNil(t, err)
 		assertTrue(t, len(expectedEntropy) != 0)
@@ -429,13 +429,13 @@ func badMnemonicSentences() []vector {
 	}
 }
 
-func assertNil(t *testing.T, object interface{}) {
+func assertNil(t *testing.T, object any) {
 	if object != nil {
 		t.Errorf("Expected nil, got %v", object)
 	}
 }
 
-func assertNotNil(t *testing.T, object interface{}) {
+func assertNotNil(t *testing.T, object any) {
 	if object == nil {
 		t.Error("Expected not nil")
 	}
@@ -453,7 +453,7 @@ func assertFalse(t *testing.T, a bool) {
 	}
 }
 
-func assertEqual(t *testing.T, a, b interface{}) {
+func assertEqual(t *testing.T, a, b any) {
 	if a != b {
 		t.Errorf("Objects not equal, expected `%s` and got `%s`", a, b)
 	}
