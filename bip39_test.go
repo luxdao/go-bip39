@@ -5,7 +5,7 @@ import (
 	"encoding/hex"
 	"testing"
 
-	"github.com/luxfi/go-bip39/wordlists"
+	"lux.network/go-bip39/wordlists"
 )
 
 type vector struct {

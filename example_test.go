@@ -4,7 +4,7 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"github.com/luxfi/go-bip39"
+	"lux.network/go-bip39"
 )
 
 func ExampleNewMnemonic() {
